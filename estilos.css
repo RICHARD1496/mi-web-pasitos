@@ -1,0 +1,293 @@
+/* === Variables === */
+:root {
+  --color-bg: #25ada2;
+  --color-primary: #df0d30;
+  --color-secondary: #e47bac;
+  --color-text: #000000;
+}
+
+/* === Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.service-container {
+  background-image: url(logo.jpeg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: auto;
+  text-align: center;
+  color: #000000;
+  font-size: 20px;
+
+}
+
+/* === Navbar === */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: var(--color-secondary);
+  position: sticky;
+  top: 0;
+  box-shadow: 0 5px 5px rgb(230, 127, 230);
+  z-index: 10;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-primary);
+}
+
+/* === Menú responsive === */
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: var(--color-secondary);
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    padding: 1rem;
+    border-radius: 8px 0 0 8px;
+  }
+  #menu-toggle:checked + .menu-icon + .nav-links {
+    display: flex;
+  }
+  .menu-icon {
+    display: block;
+  }
+}
+
+/* === Hero === */
+.hero {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  color: white
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--color-primary);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #5f8769;
+}
+
+/* === Services Section === */
+.services, .services-page {
+  padding: 4rem 5%;
+  text-align: center;
+}
+
+.service-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.service-card {
+  background: white;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding-bottom: 1rem;
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+
+.service-card h3 {
+  color: var(--color-primary);
+  margin: 1rem 0 0.5rem;
+}
+
+/* === Subscribe === */
+.subscribe {
+  background: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.subscribe input {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 25px;
+  width: 250px;
+  margin-right: 0.5rem;
+}
+
+.subscribe button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* === About === */
+.about {
+  padding: 4rem 5%;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.about-container img {
+  width: 350px;
+  border-radius: 10px;
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+/* === Blog === */
+.blog {
+  padding: 4rem 5%;
+  text-align: center;
+}
+
+.blog-container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.blog-card {
+  background: white;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.blog-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.blog-card h3 {
+  color: var(--color-primary);
+  margin: 1rem;
+}
+
+/* === Contact === */
+.contact {
+  text-align: center;
+  padding: 4rem 5%;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 2rem auto;
+  gap: 1rem;
+}
+
+.contact input, .contact textarea {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.contact button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* === Footer === */
+footer {
+  background: var(--color-secondary);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
